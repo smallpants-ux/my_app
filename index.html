@@ -1,14 +1,64 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Palette Journal | 감정 색상 일기장</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+          }
+        }
+    </script>
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <div class="mood-canvas" id="canvas"></div>
+    <div id="app">
+        <nav>
+            <div class="logo">Mood Palette</div>
+            <div class="nav-links">
+                <button class="btn" id="nav-home">Home</button>
+                <button class="btn" id="nav-calendar">Calendar</button>
+            </div>
+        </nav>
+        <main>
+            <section id="home-view" class="view active">
+                <div class="hero">
+                    <h1>오늘 당신의 감정은<br>어떤 색인가요?</h1>
+                    <p>글을 쓰는 순간, 당신의 마음이 예술이 됩니다.</p>
+                    <button class="btn btn-primary" id="start-journaling" style="margin-top: 2rem;">일기 쓰기 시작</button>
+                </div>
+            </section>
+            <section id="journal-view" class="view">
+                <div class="journal-editor">
+                    <textarea id="journal-input" placeholder="여기에 당신의 마음을 적어보세요..."></textarea>
+                    <div class="editor-footer" style="display: flex; justify-content: space-between; align-items: center; margin-top: 1rem;">
+                        <span id="mood-label" style="font-size: 0.9rem; opacity: 0.7;">감정 분석 중...</span>
+                        <button class="btn btn-primary" id="finish-journal">추상화 완성</button>
+                    </div>
+                </div>
+            </section>
+            <section id="abstract-view" class="view">
+                <div style="text-align: center; margin-top: 4rem;">
+                    <div class="abstract-actions">
+                        <button class="btn btn-primary" id="save-entry">일기 저장하기</button>
+                        <button class="btn" id="download-art">저장하기 (PNG)</button>
+                        <button class="btn" id="back-to-editor">수정하기</button>
+                    </div>
+                </div>
+            </section>
+            <section id="calendar-view" class="view">
+                <h2>감정 달력</h2>
+                <div id="calendar-grid" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1rem; margin-top: 2rem;"></div>
+            </section>
+        </main>
+        <footer style="padding: 2rem; text-align: center; font-size: 0.8rem; opacity: 0.6;">
+            &copy; 2026 Mood Palette Journal. AI Powered.
+        </footer>
+    </div>
+    <script type="module" src="main.js"></script>
 </body>
 </html>
